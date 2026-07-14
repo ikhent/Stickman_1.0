@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shadow vs Light - Dojo Fighting Championship</title>
+  <!-- Montserrat font for clean, premium typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght=0,300;0,500;0,700;0,900;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Main Menu View -->
+    <div id="main-menu" class="view active">
+      <div class="menu-card glassmorphism animate-fade-in">
+        <h1 class="game-title">SHADOW <span class="vs-glow">VS</span> LIGHT</h1>
+        <p class="game-subtitle">Dojo Fighting Championship</p>
+        
+        <div class="menu-buttons">
+          <button id="btn-start" class="btn btn-primary">START FIGHT</button>
+          <button id="btn-settings" class="btn btn-secondary">DOJO SETTINGS</button>
+          <button id="btn-controls" class="btn btn-secondary">CONTROLS GUIDE</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dojo Settings View -->
+    <div id="settings-menu" class="view">
+      <div class="menu-card glassmorphism animate-slide-up">
+        <h2 class="view-title">DOJO SETTINGS</h2>
+        
+        <div class="settings-grid">
+          <div class="setting-item">
+            <label for="slider-gravity">Gravity: <span id="val-gravity">0.60</span></label>
+            <input type="range" id="slider-gravity" min="0.2" max="1.5" step="0.05" value="0.6">
+          </div>
+          
+          <div class="setting-item">
+            <label for="slider-jump">Jump Force: <span id="val-jump">-15</span></label>
+            <input type="range" id="slider-jump" min="-22" max="-8" step="1" value="-15">
+          </div>
+          
+          <div class="setting-item">
+            <label for="slider-hp">Base HP: <span id="val-hp">100</span></label>
+            <input type="range" id="slider-hp" min="50" max="200" step="10" value="100">
+          </div>
+
+          <div class="setting-item">
+            <label for="slider-punch">Punch Damage: <span id="val-punch">14</span></label>
+            <input type="range" id="slider-punch" min="5" max="30" step="1" value="14">
+          </div>
+
+          <div class="setting-item">
+            <label for="slider-kick">Kick Damage: <span id="val-kick">18</span></label>
+            <input type="range" id="slider-kick" min="10" max="40" step="1" value="18">
+          </div>
+
+          <div class="setting-item toggle-item">
+            <label for="toggle-hitbox">Show Attack Hitboxes</label>
+            <input type="checkbox" id="toggle-hitbox" checked>
+          </div>
+        </div>
+
+        <button id="btn-settings-back" class="btn btn-secondary mt-20">BACK TO MENU</button>
+      </div>
+    </div>
+
+    <!-- Controls Guide View -->
+    <div id="controls-menu" class="view">
+      <div class="menu-card glassmorphism animate-slide-up wide-card">
+        <h2 class="view-title">CONTROLS GUIDE</h2>
+        
+        <div class="controls-columns">
+          <!-- Player 1 -->
+          <div class="player-guide-card p1-card">
+            <h3>P1: SHADOW (Black)</h3>
+            <div class="guide-row"><kbd>W</kbd> <span>Jump (Variable Height)</span></div>
+            <div class="guide-row"><kbd>A</kbd> <kbd>D</kbd> <span>Move Left / Right</span></div>
+            <div class="guide-row"><kbd>S</kbd> <span>Hold to Block (No Damage)</span></div>
+            <div class="guide-row"><kbd>F</kbd> <span>Punch (Fast, Combo Starter)</span></div>
+            <div class="guide-row"><kbd>G</kbd> <span>Kick (Long Range, Knockback)</span></div>
+          </div>
+          
+          <!-- Player 2 -->
+          <div class="player-guide-card p2-card">
+            <h3>P2: LIGHT (White)</h3>
+            <div class="guide-row"><kbd>▲</kbd> <span>Jump (Variable Height)</span></div>
+            <div class="guide-row"><kbd>◀</kbd> <kbd>▶</kbd> <span>Move Left / Right</span></div>
+            <div class="guide-row"><kbd>▼</kbd> <span>Hold to Block (No Damage)</span></div>
+            <div class="guide-row"><kbd>I</kbd> <span>Punch (Fast, Combo Starter)</span></div>
+            <div class="guide-row"><kbd>O</kbd> <span>Kick (Long Range, Knockback)</span></div>
+          </div>
+        </div>
+
+        <button id="btn-controls-back" class="btn btn-secondary mt-20">BACK TO MENU</button>
+      </div>
+    </div>
+
+    <!-- Game View -->
+    <div id="game-view" class="view">
+      <!-- In-Game HUD -->
+      <div class="hud-container">
+        <!-- Player 1 Stats -->
+        <div class="player-hud hud-left">
+          <div class="player-meta">
+            <span class="player-name p1-name-label">SHADOW</span>
+            <div class="round-indicators" id="p1-rounds">
+              <span class="round-dot"></span>
+              <span class="round-dot"></span>
+            </div>
+          </div>
+          <div class="health-bar-container">
+            <div class="health-bar-delayed" id="p1-health-delayed"></div>
+            <div class="health-bar-fill p1-fill" id="p1-health-fill"></div>
+          </div>
+          <div class="health-text" id="p1-health-text">100 / 100 HP</div>
+        </div>
+
+        <!-- Timer / Mid Section -->
+        <div class="timer-container">
+          <div id="game-timer">99</div>
+          <div id="round-title">ROUND 1</div>
+        </div>
+
+        <!-- Player 2 Stats -->
+        <div class="player-hud hud-right">
+          <div class="player-meta">
+            <div class="round-indicators" id="p2-rounds">
+              <span class="round-dot"></span>
+              <span class="round-dot"></span>
+            </div>
+            <span class="player-name p2-name-label">LIGHT</span>
+          </div>
+          <div class="health-bar-container">
+            <div class="health-bar-delayed" id="p2-health-delayed"></div>
+            <div class="health-bar-fill p2-fill" id="p2-health-fill"></div>
+          </div>
+          <div class="health-text text-right" id="p2-health-text">100 / 100 HP</div>
+        </div>
+      </div>
+
+      <!-- Combo & Hit Indicator Popups -->
+      <div id="combo-p1" class="combo-pop">0 HIT</div>
+      <div id="combo-p2" class="combo-pop">0 HIT</div>
+
+      <!-- Canvas Frame -->
+      <div class="canvas-wrapper">
+        <canvas id="game-canvas" width="800" height="400"></canvas>
+      </div>
+
+      <!-- Pause / Overlay Buttons during gameplay -->
+      <div class="game-actions">
+        <button id="btn-pause-menu" class="btn-icon" title="Return to Menu">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+            <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- KO / End Round Overlay -->
+    <div id="ko-screen" class="overlay">
+      <div class="ko-card animate-scale-up">
+        <h1 id="ko-title" class="ko-glow">KO!</h1>
+        <h2 id="winner-text">SHADOW WINS THE MATCH</h2>
+        
+        <div class="overlay-buttons">
+          <button id="btn-rematch" class="btn btn-primary">REMATCH</button>
+          <button id="btn-to-menu" class="btn btn-secondary">MAIN MENU</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Scripts -->
+  <script src="audio.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
